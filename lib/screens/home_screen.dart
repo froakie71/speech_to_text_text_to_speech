@@ -598,8 +598,8 @@ class _HomeScreenState extends State<HomeScreen> {
         child: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              DrawerHeader(
+            children: [
+              const DrawerHeader(
                 child: Align(
                   alignment: Alignment.bottomLeft,
                   child: Text('Menu',
@@ -607,12 +607,19 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               ListTile(
-                leading: Icon(Icons.record_voice_over),
-                title: Text('Speech to Text'),
+                leading: const Icon(Icons.record_voice_over),
+                title: const Text('Speech to Text'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                },
               ),
               ListTile(
-                leading: Icon(Icons.volume_up_outlined),
-                title: Text('Text to Speech'),
+                leading: const Icon(Icons.volume_up_outlined),
+                title: const Text('Text to Speech'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  Navigator.of(context).pushNamed('/tts');
+                },
               ),
             ],
           ),

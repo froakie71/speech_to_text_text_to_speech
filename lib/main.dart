@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
+import 'screens/tts_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -21,6 +22,9 @@ class MyApp extends StatelessWidget {
         ),
         textTheme: Typography.blackMountainView,
       ),
+      routes: {
+        '/tts': (_) => const TtsScreen(),
+      },
       home: const HomeScreen(),
     );
   }
